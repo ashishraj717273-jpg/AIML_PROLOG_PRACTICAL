@@ -1,0 +1,85 @@
+
+# Experiment 20
+# Bayesian Network - Burglary Alarm Problem
+
+# Prior probabilities
+P_B = 0.001
+P_E = 0.002
+
+# Conditional Probability Table for Alarm
+P_A = {
+    (True, True): 0.95,
+    (True, False): 0.94,
+    (False, True): 0.29,
+    (False, False): 0.001
+}
+
+# Conditional probabilities for John and Mary
+P_J = {True: 0.90, False: 0.05}
+P_M = {True: 0.70, False: 0.01}
+
+
+# Joint Probability Calculation
+def joint_probability(b, e, a, j, m):
+
+    p_b = P_B if b else (1 - P_B)
+    p_e = P_E if e else (1 - P_E)
+
+    p_a = P_A[(b, e)] if a else (1 - P_A[(b, e)])
+
+    p_j = P_J[a] if j else (1 - P_J[a])
+    p_m = P_M[a] if m else (1 - P_M[a])
+
+    return p_b * p_e * p_a * p_j * p_m
+
+
+# Calculate a joint probability
+joint = joint_probability(
+    True, False, True, True, True
+)
+
+print("===== BAYESIAN NETWORK =====")
+
+print("\nJoint Probability:")
+print("P(B=True, E=False, A=True, J=True, M=True) =",
+      round(joint, 8))
+
+
+# Calculate posterior probability P(Burglary | John, Mary call)
+
+numerator = 0
+denominator = 0
+
+for b in [True, False]:
+    for e in [True, False]:
+        for a in [True, False]:
+
+            p = joint_probability(
+                b, e, a, True, True
+            )
+
+            denominator += p
+
+            if b:
+                numerator += p
+
+posterior = numerator / denominator
+
+print("\nPosterior Probability:")
+print("P(Burglary | John=True, Mary=True) =",
+      round(posterior, 6))
+
+print("Percentage =", round(posterior * 100, 2), "%")
+
+print("\nCalculation Completed Successfully.")
+
+(* ===== BAYESIAN NETWORK =====
+
+Joint Probability:
+P(B=True, E=False, A=True, J=True, M=True) = 0.00059081
+
+Posterior Probability:
+P(Burglary | John=True, Mary=True) = 0.284172
+Percentage = 28.42 %
+
+Calculation Completed Successfully. *)

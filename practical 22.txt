@@ -1,0 +1,76 @@
+
+# Experiment 22
+# Weather Prediction using Probabilistic Reasoning
+
+def predict_weather(temperature, humidity):
+
+    # Initial probability scores
+    sunny = 0
+    cloudy = 0
+    rainy = 0
+
+    # Temperature-based reasoning
+    if temperature > 30:
+        sunny += 0.6
+    elif temperature >= 20:
+        cloudy += 0.5
+    else:
+        rainy += 0.4
+        cloudy += 0.2
+
+    # Humidity-based reasoning
+    if humidity < 40:
+        sunny += 0.4
+    elif humidity <= 70:
+        cloudy += 0.3
+    else:
+        rainy += 0.6
+
+    # Calculate total score
+    total = sunny + cloudy + rainy
+
+    # Convert scores into probability percentages
+    sunny_prob = (sunny / total) * 100
+    cloudy_prob = (cloudy / total) * 100
+    rainy_prob = (rainy / total) * 100
+
+    print("\n===== WEATHER PREDICTION =====")
+
+    print("Temperature:", temperature, "°C")
+    print("Humidity:", humidity, "%")
+
+    print("\nProbability of Weather Conditions:")
+
+    print("Sunny:", round(sunny_prob, 2), "%")
+    print("Cloudy:", round(cloudy_prob, 2), "%")
+    print("Rainy:", round(rainy_prob, 2), "%")
+
+    # Predict the most likely condition
+    conditions = {
+        "Sunny": sunny_prob,
+        "Cloudy": cloudy_prob,
+        "Rainy": rainy_prob
+    }
+
+    prediction = max(conditions, key=conditions.get)
+
+    print("\nPredicted Weather:", prediction)
+    print("\nPrediction Completed Successfully.")
+
+
+# Main Program
+print("===== WEATHER PREDICTION SYSTEM =====")
+
+temperature = float(input("Enter temperature in Celsius: "))
+humidity = float(input("Enter humidity percentage: "))
+
+if not 0 <= humidity <= 100:
+    print("Invalid humidity value!")
+else:
+    predict_weather(temperature, humidity)
+
+
+(* ===== WEATHER PREDICTION SYSTEM =====
+
+Enter temperature in Celsius: 25
+Enter humidity percentage: 85 *)

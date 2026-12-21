@@ -1,0 +1,124 @@
+
+# Experiment 24: Alpha-Beta Pruning
+
+# Min-Max Algorithm
+def minimax(depth, node, is_max, values):
+    if depth == 3:
+        return values[node]
+
+    if is_max:
+        best = float('-inf')
+        for i in range(2):
+            val = minimax(depth + 1, node * 2 + i,
+                          False, values)
+            best = max(best, val)
+        return best
+    else:
+        best = float('inf')
+        for i in range(2):
+            val = minimax(depth + 1, node * 2 + i,
+                          True, values)
+            best = min(best, val)
+        return best
+
+
+# Alpha-Beta Pruning Algorithm
+def alphabeta(depth, node, is_max, values, alpha, beta, count):
+    count[0] += 1
+
+    if depth == 3:
+        return values[node]
+
+    if is_max:
+        best = float('-inf')
+
+        for i in range(2):
+            val = alphabeta(depth + 1, node * 2 + i,
+                            False, values, alpha, beta, count)
+            best = max(best, val)
+            alpha = max(alpha, best)
+
+            if beta <= alpha:
+                break
+
+        return best
+
+    else:
+        best = float('inf')
+
+        for i in range(2):
+            val = alphabeta(depth + 1, node * 2 + i,
+                            True, values, alpha, beta, count)
+            best = min(best, val)
+            beta = min(beta, best)
+
+            if beta <= alpha:
+                break
+
+        return best
+
+
+# Given game tree (8 leaf nodes)
+values = [3, 5, 6, 9, 1, 2, 0, -1]
+
+# Count nodes for plain Min-Max
+minimax_count = [0]
+
+def minimax_counted(depth, node, is_max, values, count):
+    count[0] += 1
+
+    if depth == 3:
+        return values[node]
+
+    if is_max:
+        return max(
+            minimax_counted(depth + 1, node * 2 + i,
+                            False, values, count)
+            for i in range(2)
+        )
+    else:
+        return min(
+            minimax_counted(depth + 1, node * 2 + i,
+                            True, values, count)
+            for i in range(2)
+        )
+
+
+# Execute both algorithms
+result_minimax = minimax_counted(
+    0, 0, True, values, minimax_count
+)
+
+alphabeta_count = [0]
+
+result_alphabeta = alphabeta(
+    0, 0, True, values,
+    float('-inf'), float('inf'), alphabeta_count
+)
+
+# Display results
+print("Game Tree Leaf Values:", values)
+
+print("\nMin-Max Algorithm:")
+print("Optimal Value:", result_minimax)
+print("Nodes Visited:", minimax_count[0])
+
+print("\nAlpha-Beta Pruning Algorithm:")
+print("Optimal Value:", result_alphabeta)
+print("Nodes Visited:", alphabeta_count[0])
+
+print("\nNodes Saved:",
+      minimax_count[0] - alphabeta_count[0])
+
+(* 
+Game Tree Leaf Values: [3, 5, 6, 9, 1, 2, 0, -1]
+
+Min-Max Algorithm:
+Optimal Value: 3
+Nodes Visited: 15
+
+Alpha-Beta Pruning Algorithm:
+Optimal Value: 3
+Nodes Visited: 12
+
+Nodes Saved: 3 *)

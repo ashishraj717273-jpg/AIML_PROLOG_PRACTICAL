@@ -1,0 +1,87 @@
+
+# Experiment 25: Naive Bayes Classifier
+
+import numpy as np
+from sklearn.naive_bayes import GaussianNB
+from sklearn.preprocessing import LabelEncoder
+
+# Small dataset
+# Features: Outlook, Temperature, Humidity, Wind
+data = [
+    ['Sunny', 'Hot', 'High', 'Weak'],
+    ['Sunny', 'Hot', 'High', 'Strong'],
+    ['Overcast', 'Hot', 'High', 'Weak'],
+    ['Rain', 'Mild', 'High', 'Weak'],
+    ['Rain', 'Cool', 'Normal', 'Weak'],
+    ['Rain', 'Cool', 'Normal', 'Strong'],
+    ['Overcast', 'Cool', 'Normal', 'Strong'],
+    ['Sunny', 'Mild', 'High', 'Weak'],
+    ['Sunny', 'Cool', 'Normal', 'Weak'],
+    ['Rain', 'Mild', 'Normal', 'Weak'],
+    ['Sunny', 'Mild', 'Normal', 'Strong'],
+    ['Overcast', 'Mild', 'High', 'Strong'],
+    ['Overcast', 'Hot', 'Normal', 'Weak'],
+    ['Rain', 'Mild', 'High', 'Strong']
+]
+
+# Class labels
+target = [
+    'No', 'No', 'Yes', 'Yes', 'Yes', 'No',
+    'Yes', 'No', 'Yes', 'Yes', 'Yes', 'Yes',
+    'Yes', 'No'
+]
+
+# Encode categorical data into numbers
+encoders = []
+
+X = np.zeros((len(data), 4), dtype=int)
+
+for i in range(4):
+    encoder = LabelEncoder()
+    X[:, i] = encoder.fit_transform(
+        [row[i] for row in data]
+    )
+    encoders.append(encoder)
+
+# Encode target labels
+target_encoder = LabelEncoder()
+y = target_encoder.fit_transform(target)
+
+# Create and train Naive Bayes model
+model = GaussianNB()
+model.fit(X, y)
+
+# Test data
+test = [['Sunny', 'Cool', 'High', 'Strong']]
+
+# Encode test data using the same encoders
+test_encoded = np.array([
+    encoders[i].transform([test[0][i]])[0]
+    for i in range(4)
+]).reshape(1, -1)
+
+# Predict class
+prediction = model.predict(test_encoded)
+
+# Calculate probabilities
+probabilities = model.predict_proba(test_encoded)
+
+print("Test Data:", test[0])
+print("\nClass Probabilities:")
+
+for label, prob in zip(
+    target_encoder.classes_, probabilities[0]
+):
+    print(label, ":", round(prob, 4))
+
+print("\nPredicted Result:",
+      target_encoder.inverse_transform(prediction)[0])
+
+(* 
+      Test Data: ['Sunny', 'Cool', 'High', 'Strong']
+
+Class Probabilities:
+No : 0.8421
+Yes : 0.1579
+
+Predicted Result: No *)

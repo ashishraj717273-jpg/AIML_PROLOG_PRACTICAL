@@ -1,0 +1,48 @@
+
+# Experiment 21
+# Uncertain Reasoning using Confidence Factors
+
+# Confidence weights for symptoms
+symptoms = {
+    "fever": 0.4,
+    "cough": 0.3,
+    "headache": 0.2,
+    "body_pain": 0.1
+}
+
+# Input symptoms from user
+print("===== MEDICAL DIAGNOSIS SYSTEM =====")
+print("Enter yes or no for the following symptoms:\n")
+
+confidence = 0
+
+for symptom, weight in symptoms.items():
+
+    answer = input("Do you have " + symptom + "? ").lower()
+
+    if answer == "yes":
+        confidence += weight
+
+# Display confidence score
+print("\n===== DIAGNOSIS RESULT =====")
+
+print("Confidence Score:", round(confidence, 2))
+print("Confidence Percentage:", round(confidence * 100, 2), "%")
+
+# Rule-based decision
+if confidence >= 0.7:
+    print("Result: High confidence of flu.")
+elif confidence >= 0.4:
+    print("Result: Moderate confidence of flu.")
+else:
+    print("Result: Low confidence of flu.")
+
+print("\nUncertain Reasoning Completed.")
+
+
+(* ===== MEDICAL DIAGNOSIS SYSTEM =====
+
+Do you have fever? yes
+Do you have cough? yes
+Do you have headache? no
+Do you have body_pain? yes *)

@@ -1,0 +1,63 @@
+
+# Experiment 19
+# Bayes' Theorem for Medical Diagnosis
+
+# Given probabilities
+P_D = 0.01       # Probability of disease
+P_not_D = 1 - P_D
+
+P_T_D = 0.95     # Positive test if disease exists
+P_T_not_D = 0.05 # Positive test if disease does not exist
+
+# Conditional Probability
+P_T = (P_T_D * P_D) + (P_T_not_D * P_not_D)
+
+# Posterior Probability using Bayes' Theorem
+P_D_T = (P_T_D * P_D) / P_T
+
+# Display results
+print("===== BAYES THEOREM DIAGNOSIS =====")
+
+print("\nGiven Probabilities:")
+print("P(Disease) =", P_D)
+print("P(Not Disease) =", P_not_D)
+print("P(Positive Test | Disease) =", P_T_D)
+print("P(Positive Test | Not Disease) =", P_T_not_D)
+
+print("\nConditional Probability:")
+print("P(Positive Test) =", round(P_T, 4))
+
+print("\nPosterior Probability:")
+print("P(Disease | Positive Test) =", round(P_D_T, 4))
+
+print("Probability in Percentage =", round(P_D_T * 100, 2), "%")
+
+print("\nDiagnosis Result:")
+if P_D_T > 0.5:
+    print("High probability of disease.")
+else:
+    print("Low probability of disease.")
+
+print("\nCalculation Completed Successfully.")
+
+
+(* ===== BAYES THEOREM DIAGNOSIS =====
+
+Given Probabilities:
+P(Disease) = 0.01
+P(Not Disease) = 0.99
+P(Positive Test | Disease) = 0.95
+P(Positive Test | Not Disease) = 0.05
+
+Conditional Probability:
+P(Positive Test) = 0.059
+
+Posterior Probability:
+P(Disease | Positive Test) = 0.161
+
+Probability in Percentage = 16.1 %
+
+Diagnosis Result:
+Low probability of disease.
+
+Calculation Completed Successfully. *)
